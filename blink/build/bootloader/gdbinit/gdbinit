@@ -1,0 +1,2 @@
+source /home/mik4ela/Documentos/work/UN/IoT/blink/build/bootloader/gdbinit/symbols
+source /home/mik4ela/Documentos/work/UN/IoT/blink/build/bootloader/gdbinit/connect

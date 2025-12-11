@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📡 Actualización en Tiempo Real</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      color: #2c3e50;
+    }
+
+    #log {
+      margin-top: 20px;
+      padding: 15px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      height: 400px;
+      overflow-y: scroll;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .entry {
+      padding: 8px;
+      border-bottom: 1px dashed #eee;
+    }
+
+    .time {
+      font-size: 0.8em;
+      color: #7f8c8d;
+    }
+
+    .data {
+      margin: 4px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>📡 Monitor en Tiempo Real</h1>
+  <p>Esta página recibe datos automáticamente del servidor.</p>
+
+  <div id="log"></div>
+
+  <script>
+    // Conectamos al stream de eventos
+    const eventSource = new EventSource('/events');
+
+    eventSource.onmessage = function (event) {
+      const log = document.getElementById('log');
+
+      // Parseamos el JSON que envía el servidor
+      const data = JSON.parse(event.data);
+
+      // Creamos el elemento visual
+      const entry = document.createElement('div');
+      entry.className = 'entry';
+
+      entry.innerHTML = `
+        <div class="time">[${data.hora}]</div>
+        <div class="data"><strong>${data.mensaje}</strong></div>
+        <div class="data">Temperatura: <strong>${data.temperatura} °C</strong></div>
+        <div class="data">Contador: <strong>${data.id}</strong></div>
+      `;
+
+      log.appendChild(entry);
+      log.scrollTop = log.scrollHeight; // Auto-scroll hacia abajo
+    };
+
+    eventSource.onerror = function (err) {
+      console.error("Error en EventSource:", err);
+      if (eventSource.readyState === EventSource.CLOSED) {
+        console.log("Conexión cerrada.");
+      }
+    };
+  </script>
+</body>
+
+</html>
